@@ -4,8 +4,8 @@
  */
 
 import { useState } from 'react';
-import { Tldraw } from '@tldraw/tldraw';
-import '@tldraw/tldraw/tldraw.css';
+import { Excalidraw, MainMenu } from '@excalidraw/excalidraw';
+import '@excalidraw/excalidraw/index.css';
 import { HelpCircle, X } from 'lucide-react';
 
 export default function App() {
@@ -15,10 +15,23 @@ export default function App() {
     <div className="fixed inset-0 w-full h-full bg-[#FAF9F6] text-[#433F3E] flex flex-col font-sans" style={{ backgroundImage: 'radial-gradient(#E8E4DE 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
       <div className="relative flex-1 w-full h-full">
         {/*
-          Tldraw uses its own UI components. 
-          The persistenceKey ensures changes survive page reloads within the same browser.
+          Excalidraw canvas component.
         */}
-        <Tldraw persistenceKey="training-manual-maker" />
+        <Excalidraw 
+          theme="light" 
+          langCode="zh-CN"
+        >
+          <MainMenu>
+            <MainMenu.DefaultItems.LoadScene />
+            <MainMenu.DefaultItems.SaveToActiveFile />
+            <MainMenu.DefaultItems.Export />
+            <MainMenu.DefaultItems.SaveAsImage />
+            <MainMenu.DefaultItems.Help />
+            <MainMenu.DefaultItems.ClearCanvas />
+            <MainMenu.Separator />
+            <MainMenu.DefaultItems.ChangeCanvasBackground />
+          </MainMenu>
+        </Excalidraw>
         
         {/* Help Overlay Toggle */}
         <button
