@@ -1,0 +1,6 @@
+{
+  "name": "快速使用手册生成器",
+  "description": "一个用于快速制作培训手册、流程说明的白板工具，支持截图拖拽、手绘标注、图形绘制并导出为单张长图。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
